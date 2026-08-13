@@ -1,6 +1,17 @@
 import Calendar from '../../components/Calendar/Calendar'
 
-function CalendarPage({ currentMonth, getDayRecord, goals, onCloseDay, onNavigateMonth, onOpenDay, onSaveNote, onSelectCurrentMonth, onToggleAction, selectedDate }) {
+function CalendarPage({
+  currentMonth,
+  getDayRecord,
+  goals,
+  onCloseDay,
+  onNavigateMonth,
+  onOpenDay,
+  onSaveNote,
+  onSelectCurrentMonth,
+  onToggleAction,
+  selectedDate,
+}) {
   const selected = selectedDate ? new Date(`${selectedDate}T12:00:00`) : null
   const record = selectedDate ? getDayRecord(selectedDate) : null
   const title = selected?.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' })
@@ -13,7 +24,7 @@ function CalendarPage({ currentMonth, getDayRecord, goals, onCloseDay, onNavigat
           <p className="eyebrow">План на каждый день</p>
           <h1>Мой календарь</h1>
         </div>
-        <p>Открывайте день, отмечайте сделанное и оставляйте короткие заметки для себя.</p>
+        <p>Открывайте день, отмечайте выполненное и оставляйте короткие заметки для себя.</p>
       </section>
 
       <div className="calendar-layout">
@@ -30,7 +41,7 @@ function CalendarPage({ currentMonth, getDayRecord, goals, onCloseDay, onNavigat
             <div>
               <div className="empty-symbol" aria-hidden="true">✦</div>
               <h2>Выберите день</h2>
-              <p>Здесь появятся действия и заметка на выбранную дату.</p>
+              <p>Здесь появятся действия и заметка для выбранной даты.</p>
             </div>
           ) : (
             <>
@@ -50,7 +61,7 @@ function CalendarPage({ currentMonth, getDayRecord, goals, onCloseDay, onNavigat
                     <label className={action.completed ? 'action-item done' : 'action-item'} key={action.id}>
                       <input type="checkbox" checked={action.completed} onChange={() => onToggleAction(selectedDate, action.id)} />
                       <span>{action.label}</span>
-                      <i className="goal-badge" style={{ background: goal.color }} aria-hidden="true" />
+                      <i className="goal-badge" style={{ background: goal?.color }} aria-hidden="true" />
                     </label>
                   )
                 })}

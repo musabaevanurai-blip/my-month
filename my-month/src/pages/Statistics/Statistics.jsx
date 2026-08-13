@@ -2,6 +2,7 @@ import ProgressBar from '../../components/ProgressBar/ProgressBar'
 import StatCard from '../../components/StatCard/StatCard'
 
 const monthKey = (date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`
+
 const formatMonth = (date) => {
   const value = date.toLocaleDateString('ru-RU', { month: 'long', year: 'numeric' })
   return value.charAt(0).toUpperCase() + value.slice(1)
@@ -54,7 +55,7 @@ function Statistics({ currentMonth, goals, onChooseMonth, records }) {
           <h2 className="section-heading" id="summary-heading">Общая статистика</h2>
           <div className="stat-cards">
             <StatCard icon="✓" value={completedActions} label="выполнено действий" />
-            <StatCard icon="◌" value={activeDays} label="активных дней" />
+            <StatCard icon="◉" value={activeDays} label="активных дней" />
             <StatCard icon="↗" value={average} label="действия в день" />
           </div>
         </section>
@@ -91,7 +92,7 @@ function Statistics({ currentMonth, goals, onChooseMonth, records }) {
                 </p>
               )) : <p className="muted-copy">Цели появятся здесь после достижения месячного плана.</p>}
             </div>
-            <h2 className="section-heading" style={{ marginTop: '25px' }}>История месяцев</h2>
+            <h2 className="section-heading history-heading">История месяцев</h2>
             <div className="history-list">
               {history.map((month) => (
                 <button
