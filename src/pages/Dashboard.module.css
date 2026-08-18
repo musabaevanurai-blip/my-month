@@ -1,0 +1,116 @@
+.layout {
+  min-height: 100vh;
+  display: flex;
+  background: #f7f7f5;
+}
+
+.main {
+  flex: 1;
+}
+
+.content {
+  max-width: 1100px;
+  margin: auto;
+  padding: 60px 35px;
+}
+
+.label {
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: #999;
+}
+
+.content h1 {
+  margin: 15px 0;
+
+  font-size: clamp(42px, 6vw, 70px);
+  line-height: 1;
+  letter-spacing: -3px;
+}
+
+.subtitle {
+  color: #888;
+}
+
+.cards {
+  margin-top: 45px;
+
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.cards > div {
+  padding: 25px;
+
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 20px;
+}
+
+.cards span {
+  display: block;
+
+  color: #999;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.cards strong {
+  display: block;
+  margin: 20px 0 5px;
+
+  font-size: 40px;
+}
+
+.cards p {
+  margin: 0;
+  color: #888;
+  font-size: 12px;
+}
+
+.progress {
+  margin-top: 20px;
+  padding: 25px;
+
+  background: #111;
+  color: #fff;
+
+  border-radius: 20px;
+}
+
+.progress > div:first-child {
+  display: flex;
+  justify-content: space-between;
+}
+
+.progress span {
+  color: #aaa;
+}
+
+.bar {
+  height: 8px;
+  margin-top: 20px;
+
+  background: #333;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.bar div {
+  height: 100%;
+  background: #fff;
+  border-radius: 10px;
+
+  transition: width .5s;
+}
+
+@media (max-width: 700px) {
+  .content {
+    padding: 35px 18px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}
