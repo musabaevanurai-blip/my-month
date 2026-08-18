@@ -106,6 +106,7 @@ function App() {
   }
 
   return (
+    
     <main className="app-shell">
       <header className="topbar">
         <button type="button" className="brand" onClick={() => setActivePage('calendar')}>
