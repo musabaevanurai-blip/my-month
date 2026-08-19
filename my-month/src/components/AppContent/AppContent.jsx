@@ -1,106 +1,321 @@
-import { useEffect, useState } from 'react'
-import { createDayRecord, goals, loadRecords, STORAGE_KEY, toDateKey } from '../../data/calendarData'
-import CalendarPage from '../../pages/CalendarPage/CalendarPage'
-import Statistics from '../../pages/Statistics/Statistics'
+import { useEffect, useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
+
+import Header from "../Header/Header";
+import Sidebar from "../Sidebar/Sidebar";
+
+import CalendarPage from "../../pages/CalendarPage/CalendarPage";
+import Statistics from "../../pages/Statistics/Statistics";
+
+import { useAuth } from "../../context/AuthContext";
+
+import { getGoals } from "../../services/goals";
+import {
+  getDays,
+  addDay,
+  updateDay,
+} from "../../services/days";
+
+import styles from "./AppContent.module.css";
 
 function AppContent() {
-  const [activePage, setActivePage] = useState('calendar')
-  const [currentMonth, setCurrentMonth] = useState(() => new Date())
-  const [records, setRecords] = useState(loadRecords)
-  const [selectedDate, setSelectedDate] = useState(null)
+  const { user } = useAuth();
 
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  const [currentMonth, setCurrentMonth] = useState(
+    () => new Date()
+  );
+
+  const [goals, setGoals] = useState([]);
+  const [records, setRecords] = useState({});
+  const [selectedDate, setSelectedDate] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  /*
+   * Загружаем цели и записи пользователя
+   */
   useEffect(() => {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(records))
-  }, [records])
+    if (!user) return;
 
-  const getDayRecord = (dateKey) => records[dateKey] ?? createDayRecord()
+    const loadData = async () => {
+      try {
+        setLoading(true);
 
-  const updateRecord = (dateKey, update) => {
-    setRecords((previous) => {
-      const record = previous[dateKey] ?? createDayRecord()
-      return { ...previous, [dateKey]: update(record) }
-    })
-  }
+        const [goalsData, daysData] =
+          await Promise.all([
+            getGoals(user.uid),
+            getDays(user.uid),
+          ]);
 
-  const toggleAction = (dateKey, actionId) => {
-    updateRecord(dateKey, (record) => ({
-      ...record,
-      actions: record.actions.map((action) => (
-        action.id === actionId ? { ...action, completed: !action.completed } : action
-      )),
-    }))
-  }
+        setGoals(goalsData);
 
-  const saveNote = (dateKey, note) => {
-    updateRecord(dateKey, (record) => ({ ...record, note }))
-  }
+        const formattedRecords = {};
 
-  const navigateMonth = (amount) => {
-    setCurrentMonth((date) => new Date(date.getFullYear(), date.getMonth() + amount, 1))
-    setSelectedDate(null)
-  }
+        daysData.forEach((day) => {
+          formattedRecords[day.date] = day;
+        });
 
+        setRecords(formattedRecords);
+      } catch (error) {
+        console.error(
+          "Ошибка загрузки календаря:",
+          error
+        );
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    loadData();
+  }, [user]);
+
+  /*
+   * Создаём пустую запись дня
+   */
+  const createRecord = (dateKey) => {
+    return {
+      date: dateKey,
+      note: "",
+      actions: goals.map((goal) => ({
+        id: goal.id,
+        goalId: goal.id,
+        label: goal.title,
+        completed: false,
+      })),
+    };
+  };
+
+  /*
+   * Получить запись дня
+   */
+  const getDayRecord = (dateKey) => {
+    if (records[dateKey]) {
+      return records[dateKey];
+    }
+
+    return createRecord(dateKey);
+  };
+
+  /*
+   * Сохранение записи в Firebase
+   */
+  const saveRecord = async (dateKey, record) => {
+    try {
+      const existing = records[dateKey];
+
+      if (existing?.id) {
+        await updateDay(existing.id, {
+          date: record.date,
+          note: record.note,
+          actions: record.actions,
+        });
+
+        setRecords((previous) => ({
+          ...previous,
+          [dateKey]: {
+            ...record,
+            id: existing.id,
+          },
+        }));
+      } else {
+        const id = await addDay(
+          {
+            date: record.date,
+            note: record.note,
+            actions: record.actions,
+          },
+          user.uid
+        );
+
+        setRecords((previous) => ({
+          ...previous,
+          [dateKey]: {
+            ...record,
+            id,
+          },
+        }));
+      }
+    } catch (error) {
+      console.error(
+        "Ошибка сохранения дня:",
+        error
+      );
+    }
+  };
+
+  /*
+   * Отметить действие
+   */
+  const toggleAction = async (
+    dateKey,
+    actionId
+  ) => {
+    const currentRecord =
+      getDayRecord(dateKey);
+
+    const updatedRecord = {
+      ...currentRecord,
+
+      actions: currentRecord.actions.map(
+        (action) =>
+          action.id === actionId
+            ? {
+                ...action,
+                completed:
+                  !action.completed,
+              }
+            : action
+      ),
+    };
+
+    await saveRecord(
+      dateKey,
+      updatedRecord
+    );
+  };
+
+  /*
+   * Сохранить заметку
+   */
+  const saveNote = async (
+    dateKey,
+    note
+  ) => {
+    const currentRecord =
+      getDayRecord(dateKey);
+
+    const updatedRecord = {
+      ...currentRecord,
+      note,
+    };
+
+    await saveRecord(
+      dateKey,
+      updatedRecord
+    );
+  };
+
+  /*
+   * Открыть день
+   */
   const openDay = (date) => {
-    setSelectedDate(toDateKey(date))
-  }
+    const key = `${date.getFullYear()}-${String(
+      date.getMonth() + 1
+    ).padStart(2, "0")}-${String(
+      date.getDate()
+    ).padStart(2, "0")}`;
 
+    setSelectedDate(key);
+  };
+
+  /*
+   * Переключение месяца
+   */
+  const navigateMonth = (amount) => {
+    setCurrentMonth(
+      (date) =>
+        new Date(
+          date.getFullYear(),
+          date.getMonth() + amount,
+          1
+        )
+    );
+
+    setSelectedDate(null);
+  };
+
+  /*
+   * Вернуться к текущему месяцу
+   */
+  const selectCurrentMonth = () => {
+    setCurrentMonth(new Date());
+    setSelectedDate(null);
+  };
+
+  /*
+   * Переход из статистики к месяцу
+   */
   const goToMonth = (date) => {
-    setCurrentMonth(new Date(date.getFullYear(), date.getMonth(), 1))
-    setActivePage('calendar')
-    setSelectedDate(null)
+    setCurrentMonth(
+      new Date(
+        date.getFullYear(),
+        date.getMonth(),
+        1
+      )
+    );
+
+    setSelectedDate(null);
+
+    navigate("/calendar");
+  };
+
+  const isCalendar =
+    location.pathname === "/calendar";
+
+  const isStatistics =
+    location.pathname === "/statistics";
+
+  if (loading) {
+    return (
+      <div className={styles.loading}>
+        <div className={styles.loadingLogo}>
+          M
+        </div>
+
+        <h2>my month</h2>
+
+        <p>
+          Загружаем твой месяц...
+        </p>
+      </div>
+    );
   }
 
   return (
-    <main className="app-shell">
-      <header className="topbar">
-        <button type="button" className="brand" onClick={() => setActivePage('calendar')}>
-          <span className="brand-mark" aria-hidden="true">M</span>
-          <span>my month</span>
-        </button>
-        <nav className="navigation" aria-label="Основная навигация">
-          <button
-            type="button"
-            className={activePage === 'calendar' ? 'nav-link active' : 'nav-link'}
-            onClick={() => setActivePage('calendar')}
-          >
-            Календарь
-          </button>
-          <button
-            type="button"
-            className={activePage === 'statistics' ? 'nav-link active' : 'nav-link'}
-            onClick={() => setActivePage('statistics')}
-          >
-            Статистика
-          </button>
-        </nav>
-      </header>
+    <div className={styles.layout}>
+      <Sidebar />
 
-      {activePage === 'calendar' ? (
-        <CalendarPage
-          currentMonth={currentMonth}
-          getDayRecord={getDayRecord}
-          goals={goals}
-          onCloseDay={() => setSelectedDate(null)}
-          onNavigateMonth={navigateMonth}
-          onOpenDay={openDay}
-          onSaveNote={saveNote}
-          onSelectCurrentMonth={() => {
-            setCurrentMonth(new Date())
-            setSelectedDate(null)
-          }}
-          onToggleAction={toggleAction}
-          selectedDate={selectedDate}
-        />
-      ) : (
-        <Statistics
-          currentMonth={currentMonth}
-          goals={goals}
-          onChooseMonth={goToMonth}
-          records={records}
-        />
-      )}
-    </main>
-  )
+      <div className={styles.main}>
+        <Header />
+
+        <main className={styles.content}>
+          {isCalendar && (
+            <CalendarPage
+              currentMonth={currentMonth}
+              getDayRecord={getDayRecord}
+              goals={goals}
+              onCloseDay={() =>
+                setSelectedDate(null)
+              }
+              onNavigateMonth={
+                navigateMonth
+              }
+              onOpenDay={openDay}
+              onSaveNote={saveNote}
+              onSelectCurrentMonth={
+                selectCurrentMonth
+              }
+              onToggleAction={
+                toggleAction
+              }
+              selectedDate={selectedDate}
+            />
+          )}
+
+          {isStatistics && (
+            <Statistics
+              currentMonth={currentMonth}
+              goals={goals}
+              records={records}
+              onChooseMonth={goToMonth}
+            />
+          )}
+        </main>
+      </div>
+    </div>
+  );
 }
 
-export default AppContent
+export default AppContent;

@@ -1,0 +1,548 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+
+  z-index: 1000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 24px;
+
+  background: rgba(23, 37, 29, 0.45);
+
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  animation: overlayShow 0.25s ease;
+}
+
+/* =========================
+   FORM
+========================= */
+
+.form {
+  width: min(560px, 100%);
+  max-height: calc(100vh - 48px);
+
+  overflow-y: auto;
+
+  box-sizing: border-box;
+
+  padding: 34px;
+
+  position: relative;
+
+  border-radius: 30px;
+
+  background: #faf9f4;
+
+  border: 1px solid rgba(255, 255, 255, 0.8);
+
+  box-shadow:
+    0 35px 90px rgba(23, 37, 29, 0.25),
+    0 10px 30px rgba(23, 37, 29, 0.1);
+
+  animation: formShow 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* красивый скролл */
+
+.form::-webkit-scrollbar {
+  width: 5px;
+}
+
+.form::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.form::-webkit-scrollbar-thumb {
+  border-radius: 20px;
+  background: #c9d4c8;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.header {
+  display: flex;
+
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  margin-bottom: 30px;
+}
+
+.eyebrow {
+  display: block;
+
+  margin-bottom: 10px;
+
+  color: #6b8b6d;
+
+  font-size: 9px;
+  font-weight: 800;
+
+  letter-spacing: 2px;
+}
+
+.title {
+  margin: 0;
+
+  color: #17251d;
+
+  font-family: Georgia, "Times New Roman", serif;
+
+  font-size: 38px;
+  line-height: 1;
+
+  letter-spacing: -1.8px;
+
+  font-weight: 500;
+}
+
+.subtitle {
+  max-width: 380px;
+
+  margin: 12px 0 0;
+
+  color: #8a948d;
+
+  font-size: 12px;
+
+  line-height: 1.6;
+}
+
+/* =========================
+   CLOSE
+========================= */
+
+.closeButton {
+  width: 38px;
+  height: 38px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  border-radius: 50%;
+
+  background: #eeece4;
+
+  color: #536057;
+
+  font-size: 25px;
+  font-weight: 300;
+
+  line-height: 1;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease,
+    color 0.25s ease;
+}
+
+.closeButton:hover {
+  background: #17251d;
+
+  color: white;
+
+  transform: rotate(90deg);
+}
+
+/* =========================
+   ERROR
+========================= */
+
+.error {
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  margin-bottom: 20px;
+
+  padding: 13px 15px;
+
+  border-radius: 13px;
+
+  border: 1px solid #e8c5c5;
+
+  background: #fae8e8;
+
+  color: #9c5555;
+
+  font-size: 12px;
+
+  animation: errorShow 0.25s ease;
+}
+
+.error span {
+  width: 21px;
+  height: 21px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: #b56b6b;
+
+  color: white;
+
+  font-size: 11px;
+  font-weight: 800;
+}
+
+/* =========================
+   FIELDS
+========================= */
+
+.field {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 8px;
+
+  margin-bottom: 18px;
+}
+
+.field label {
+  padding-left: 3px;
+
+  color: #34443a;
+
+  font-size: 11px;
+  font-weight: 800;
+
+  letter-spacing: 0.2px;
+}
+
+.field input,
+.field textarea,
+.field select {
+  width: 100%;
+
+  box-sizing: border-box;
+
+  border: 1px solid rgba(23, 37, 29, 0.1);
+
+  border-radius: 14px;
+
+  outline: none;
+
+  background: #f4f2eb;
+
+  color: #17251d;
+
+  font-family: inherit;
+
+  font-size: 13px;
+
+  transition:
+    border 0.25s ease,
+    background 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+.field input,
+.field select {
+  height: 50px;
+
+  padding: 0 15px;
+}
+
+.field textarea {
+  min-height: 92px;
+
+  padding: 14px 15px;
+
+  resize: vertical;
+
+  line-height: 1.5;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: #a3aaa5;
+}
+
+.field input:hover,
+.field textarea:hover,
+.field select:hover {
+  background: #eeece4;
+}
+
+.field input:focus,
+.field textarea:focus,
+.field select:focus {
+  background: white;
+
+  border-color: #789778;
+
+  box-shadow:
+    0 0 0 4px rgba(120, 151, 120, 0.12);
+
+  transform: translateY(-1px);
+}
+
+/* =========================
+   SELECT
+========================= */
+
+.field select {
+  cursor: pointer;
+
+  appearance: none;
+
+  background-image:
+    linear-gradient(45deg, transparent 50%, #708078 50%),
+    linear-gradient(135deg, #708078 50%, transparent 50%);
+
+  background-position:
+    calc(100% - 18px) 21px,
+    calc(100% - 13px) 21px;
+
+  background-size:
+    5px 5px,
+    5px 5px;
+
+  background-repeat: no-repeat;
+}
+
+/* =========================
+   ROW
+========================= */
+
+.row {
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 14px;
+}
+
+/* =========================
+   ACTIONS
+========================= */
+
+.actions {
+  display: grid;
+
+  grid-template-columns: 0.8fr 1.5fr;
+
+  gap: 12px;
+
+  margin-top: 8px;
+
+  padding-top: 22px;
+
+  border-top: 1px solid rgba(23, 37, 29, 0.08);
+}
+
+.cancelButton,
+.submitButton {
+  height: 52px;
+
+  border-radius: 14px;
+
+  font-family: inherit;
+
+  font-size: 12px;
+  font-weight: 800;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
+}
+
+/* =========================
+   CANCEL
+========================= */
+
+.cancelButton {
+  border: 1px solid rgba(23, 37, 29, 0.1);
+
+  background: #eeece4;
+
+  color: #5d6961;
+}
+
+.cancelButton:hover:not(:disabled) {
+  background: #e4e2da;
+
+  transform: translateY(-2px);
+}
+
+/* =========================
+   SUBMIT
+========================= */
+
+.submitButton {
+  border: none;
+
+  background: #17251d;
+
+  color: white;
+
+  box-shadow:
+    0 10px 25px rgba(23, 37, 29, 0.16);
+}
+
+.submitButton:hover:not(:disabled) {
+  background: #2a3c30;
+
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 15px 30px rgba(23, 37, 29, 0.22);
+}
+
+.cancelButton:active:not(:disabled),
+.submitButton:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+/* =========================
+   DISABLED
+========================= */
+
+.cancelButton:disabled,
+.submitButton:disabled {
+  opacity: 0.55;
+
+  cursor: not-allowed;
+
+  transform: none;
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes overlayShow {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes formShow {
+  from {
+    opacity: 0;
+
+    transform:
+      translateY(25px)
+      scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+
+    transform:
+      translateY(0)
+      scale(1);
+  }
+}
+
+@keyframes errorShow {
+  from {
+    opacity: 0;
+
+    transform: translateY(-5px);
+  }
+
+  to {
+    opacity: 1;
+
+    transform: translateY(0);
+  }
+}
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 600px) {
+  .overlay {
+    padding: 15px;
+  }
+
+  .form {
+    padding: 27px 22px;
+
+    border-radius: 25px;
+
+    max-height: calc(100vh - 30px);
+  }
+
+  .title {
+    font-size: 32px;
+  }
+
+  .subtitle {
+    font-size: 11px;
+  }
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 450px) {
+  .form {
+    padding: 24px 18px;
+  }
+
+  .header {
+    margin-bottom: 24px;
+  }
+
+  .title {
+    font-size: 29px;
+  }
+
+  .closeButton {
+    width: 34px;
+    height: 34px;
+
+    font-size: 22px;
+  }
+
+  .row {
+    grid-template-columns: 1fr;
+
+    gap: 0;
+  }
+
+  .actions {
+    grid-template-columns: 1fr;
+
+    gap: 9px;
+  }
+
+  .submitButton {
+    order: -1;
+  }
+}

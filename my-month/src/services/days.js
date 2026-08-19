@@ -12,9 +12,14 @@ import {
 
 import { db } from "./firebase";
 
-// Получить все записи пользователя
+/*
+ * Получить все дни пользователя
+ */
 export const getDays = async (userId) => {
-  const daysRef = collection(db, "dailyEntries");
+  const daysRef = collection(
+    db,
+    "dailyEntries"
+  );
 
   const q = query(
     daysRef,
@@ -29,9 +34,17 @@ export const getDays = async (userId) => {
   }));
 };
 
-// Добавить запись дня
-export const addDay = async (day, userId) => {
-  const daysRef = collection(db, "dailyEntries");
+/*
+ * Добавить день
+ */
+export const addDay = async (
+  day,
+  userId
+) => {
+  const daysRef = collection(
+    db,
+    "dailyEntries"
+  );
 
   const newDay = {
     ...day,
@@ -39,21 +52,41 @@ export const addDay = async (day, userId) => {
     createdAt: serverTimestamp(),
   };
 
-  const result = await addDoc(daysRef, newDay);
+  const result = await addDoc(
+    daysRef,
+    newDay
+  );
 
   return result.id;
 };
 
-// Изменить запись дня
-export const updateDay = async (dayId, data) => {
-  const dayRef = doc(db, "dailyEntries", dayId);
+/*
+ * Изменить день
+ */
+export const updateDay = async (
+  dayId,
+  data
+) => {
+  const dayRef = doc(
+    db,
+    "dailyEntries",
+    dayId
+  );
 
   await updateDoc(dayRef, data);
 };
 
-// Удалить запись дня
-export const deleteDay = async (dayId) => {
-  const dayRef = doc(db, "dailyEntries", dayId);
+/*
+ * Удалить день
+ */
+export const deleteDay = async (
+  dayId
+) => {
+  const dayRef = doc(
+    db,
+    "dailyEntries",
+    dayId
+  );
 
   await deleteDoc(dayRef);
 };

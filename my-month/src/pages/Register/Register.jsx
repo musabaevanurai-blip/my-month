@@ -1,6 +1,8 @@
 import { useState } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+
 import { useAuth } from "../../context/AuthContext";
+import styles from "./Register.module.css";
 
 function Register() {
   const { register } = useAuth();
@@ -9,46 +11,64 @@ function Register() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [repeatPassword, setRepeatPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] =
+    useState("");
 
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+  const [showPassword, setShowPassword] =
+    useState(false);
 
-    setError("");
+  const handleSubmit = async (event) => {
+    event.preventDefault();
 
-    if (!name || !email || !password || !repeatPassword) {
-      setError("Заполните все поля");
-      return;
-    }
-
-    if (password !== repeatPassword) {
-      setError("Пароли не совпадают");
+    if (!name || !email || !password || !confirmPassword) {
+      setError("Заполни все поля");
       return;
     }
 
     if (password.length < 6) {
-      setError("Пароль должен содержать минимум 6 символов");
+      setError(
+        "Пароль должен содержать минимум 6 символов"
+      );
+      return;
+    }
+
+    if (password !== confirmPassword) {
+      setError("Пароли не совпадают");
       return;
     }
 
     try {
+      setError("");
       setLoading(true);
 
       await register(email, password, name);
 
       navigate("/dashboard");
     } catch (error) {
-      if (error.code === "auth/email-already-in-use") {
-        setError("Этот email уже зарегистрирован");
-      } else if (error.code === "auth/invalid-email") {
-        setError("Введите правильный email");
-      } else if (error.code === "auth/weak-password") {
-        setError("Слишком слабый пароль");
+      console.error(error);
+
+      if (
+        error.code ===
+        "auth/email-already-in-use"
+      ) {
+        setError(
+          "Этот email уже зарегистрирован"
+        );
+      } else if (
+        error.code === "auth/invalid-email"
+      ) {
+        setError("Введите корректный email");
+      } else if (
+        error.code === "auth/weak-password"
+      ) {
+        setError("Пароль слишком простой");
       } else {
-        setError("Не удалось зарегистрироваться");
+        setError(
+          "Не удалось создать аккаунт. Попробуйте ещё раз."
+        );
       }
     } finally {
       setLoading(false);
@@ -56,52 +76,166 @@ function Register() {
   };
 
   return (
-    <div>
-      <h1>Мой месяц</h1>
+    <main className={styles.page}>
 
-      <h2>Регистрация</h2>
+      <div className={styles.shapeOne} />
+      <div className={styles.shapeTwo} />
 
-      <form onSubmit={handleSubmit}>
-        <input
-          type="text"
-          placeholder="Имя"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-        />
+      <section className={styles.card}>
 
-        <input
-          type="email"
-          placeholder="Email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-        />
+        <div className={styles.logo}>
+          <span>M</span>
+        </div>
 
-        <input
-          type="password"
-          placeholder="Пароль"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-        />
+        <div className={styles.heading}>
 
-        <input
-          type="password"
-          placeholder="Повторите пароль"
-          value={repeatPassword}
-          onChange={(e) => setRepeatPassword(e.target.value)}
-        />
+          <p className={styles.eyebrow}>
+            MY MONTH
+          </p>
 
-        {error && <p>{error}</p>}
+          <h1>
+            Начни свой месяц
+          </h1>
 
-        <button type="submit" disabled={loading}>
-          {loading ? "Регистрация..." : "Зарегистрироваться"}
-        </button>
-      </form>
+          <p>
+            Создай аккаунт и преврати планы
+            в реальные достижения.
+          </p>
 
-      <p>
-        Уже есть аккаунт?{" "}
-        <Link to="/login">Войти</Link>
-      </p>
-    </div>
+        </div>
+
+        <form
+          className={styles.form}
+          onSubmit={handleSubmit}
+        >
+
+          {error && (
+            <div className={styles.error}>
+              {error}
+            </div>
+          )}
+
+          <div className={styles.field}>
+            <label htmlFor="name">
+              Имя
+            </label>
+
+            <input
+              id="name"
+              type="text"
+              placeholder="Как тебя зовут?"
+              value={name}
+              onChange={(event) =>
+                setName(event.target.value)
+              }
+            />
+          </div>
+
+          <div className={styles.field}>
+            <label htmlFor="email">
+              Email
+            </label>
+
+            <input
+              id="email"
+              type="email"
+              placeholder="you@example.com"
+              value={email}
+              onChange={(event) =>
+                setEmail(event.target.value)
+              }
+            />
+          </div>
+
+          <div className={styles.field}>
+            <label htmlFor="password">
+              Пароль
+            </label>
+
+            <div className={styles.passwordWrapper}>
+
+              <input
+                id="password"
+                type={
+                  showPassword
+                    ? "text"
+                    : "password"
+                }
+                placeholder="Минимум 6 символов"
+                value={password}
+                onChange={(event) =>
+                  setPassword(event.target.value)
+                }
+              />
+
+              <button
+                type="button"
+                className={styles.showPassword}
+                onClick={() =>
+                  setShowPassword(
+                    (previous) => !previous
+                  )
+                }
+              >
+                {showPassword
+                  ? "Скрыть"
+                  : "Показать"}
+              </button>
+
+            </div>
+          </div>
+
+          <div className={styles.field}>
+            <label htmlFor="confirmPassword">
+              Повторите пароль
+            </label>
+
+            <input
+              id="confirmPassword"
+              type="password"
+              placeholder="Повторите пароль"
+              value={confirmPassword}
+              onChange={(event) =>
+                setConfirmPassword(
+                  event.target.value
+                )
+              }
+            />
+          </div>
+
+          <button
+            className={styles.submit}
+            type="submit"
+            disabled={loading}
+          >
+            {loading
+              ? "Создаём аккаунт..."
+              : "Создать аккаунт"}
+          </button>
+
+        </form>
+
+        <div className={styles.divider}>
+          <span />
+          <p>или</p>
+          <span />
+        </div>
+
+        <p className={styles.bottomText}>
+          Уже есть аккаунт?{" "}
+          <Link to="/login">
+            Войти
+          </Link>
+        </p>
+
+      </section>
+
+      <div className={styles.quote}>
+        <span>✦</span>
+        Этот месяц может стать твоим лучшим.
+      </div>
+
+    </main>
   );
 }
 

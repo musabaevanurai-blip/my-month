@@ -1,0 +1,592 @@
+.layout {
+  min-height: 100vh;
+
+  display: flex;
+
+  background: #f4f1e8;
+  color: #17251d;
+
+  font-family: Arial, Helvetica, sans-serif;
+
+  overflow: hidden;
+}
+
+/* =========================
+   MAIN
+========================= */
+
+.main {
+  flex: 1;
+
+  min-width: 0;
+  min-height: 100vh;
+
+  position: relative;
+
+  background:
+    radial-gradient(
+      circle at 90% 5%,
+      rgba(207, 224, 202, 0.55),
+      transparent 28%
+    ),
+    #f4f1e8;
+}
+
+/* =========================
+   DECORATION
+========================= */
+
+.main::before {
+  content: "M";
+
+  position: absolute;
+
+  right: -45px;
+  top: 80px;
+
+  font-family: Georgia, "Times New Roman", serif;
+
+  font-size: 400px;
+  line-height: 1;
+
+  color: rgba(101, 139, 104, 0.045);
+
+  pointer-events: none;
+}
+
+/* =========================
+   CONTENT
+========================= */
+
+.content {
+  width: min(1100px, calc(100% - 80px));
+
+  margin: 0 auto;
+
+  padding: 70px 0 60px;
+
+  position: relative;
+  z-index: 2;
+}
+
+/* =========================
+   LABEL
+========================= */
+
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  color: #6b8b6d;
+
+  font-size: 10px;
+  font-weight: 800;
+
+  letter-spacing: 2px;
+
+  animation: fadeUp 0.5s ease;
+}
+
+.label::before {
+  content: "";
+
+  width: 20px;
+  height: 1px;
+
+  background: #6b8b6d;
+}
+
+/* =========================
+   TITLE
+========================= */
+
+.content h1 {
+  margin: 20px 0 18px;
+
+  max-width: 800px;
+
+  font-family: Georgia, "Times New Roman", serif;
+
+  font-size: clamp(55px, 6vw, 82px);
+
+  line-height: 0.94;
+
+  letter-spacing: -4px;
+
+  font-weight: 500;
+
+  animation: fadeUp 0.65s ease;
+}
+
+.subtitle {
+  max-width: 480px;
+
+  margin: 0;
+
+  color: #758078;
+
+  font-size: 15px;
+
+  line-height: 1.65;
+
+  animation: fadeUp 0.8s ease;
+}
+
+/* =========================
+   STAT CARDS
+========================= */
+
+.cards {
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 16px;
+
+  margin-top: 55px;
+
+  animation: fadeUp 0.9s ease;
+}
+
+.cards > div {
+  min-height: 185px;
+
+  padding: 25px;
+
+  display: flex;
+  flex-direction: column;
+
+  justify-content: space-between;
+
+  box-sizing: border-box;
+
+  border: 1px solid rgba(23, 37, 29, 0.09);
+
+  border-radius: 24px;
+
+  background: rgba(255, 255, 255, 0.48);
+
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  box-shadow:
+    0 15px 35px rgba(23, 37, 29, 0.04);
+
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.cards > div:hover {
+  transform: translateY(-7px);
+
+  background: rgba(255, 255, 255, 0.75);
+
+  box-shadow:
+    0 22px 45px rgba(23, 37, 29, 0.09);
+}
+
+/* Card label */
+
+.cards span {
+  color: #7e8b83;
+
+  font-size: 10px;
+  font-weight: 800;
+
+  letter-spacing: 1.5px;
+}
+
+/* Card number */
+
+.cards strong {
+  margin-top: 20px;
+
+  font-family: Georgia, "Times New Roman", serif;
+
+  font-size: 55px;
+
+  line-height: 1;
+
+  font-weight: 500;
+
+  letter-spacing: -2px;
+}
+
+/* Card description */
+
+.cards p {
+  margin: 0;
+
+  color: #9aa39d;
+
+  font-size: 12px;
+}
+
+/* =========================
+   PROGRESS
+========================= */
+
+.progress {
+  margin-top: 18px;
+
+  padding: 27px 30px;
+
+  border-radius: 24px;
+
+  background: #17251d;
+
+  color: white;
+
+  box-shadow:
+    0 20px 45px rgba(23, 37, 29, 0.14);
+
+  animation: fadeUp 1s ease;
+}
+
+/* Progress header */
+
+.progress > div:first-child {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 18px;
+}
+
+.progress > div:first-child span {
+  color: rgba(255, 255, 255, 0.65);
+
+  font-size: 12px;
+
+  letter-spacing: 0.5px;
+}
+
+.progress > div:first-child strong {
+  font-family: Georgia, "Times New Roman", serif;
+
+  font-size: 22px;
+
+  font-weight: 500;
+}
+
+/* Progress bar */
+
+.bar {
+  width: 100%;
+  height: 8px;
+
+  overflow: hidden;
+
+  border-radius: 100px;
+
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.bar > div {
+  height: 100%;
+
+  border-radius: inherit;
+
+  background: #a9c5a7;
+
+  box-shadow:
+    0 0 15px rgba(169, 197, 167, 0.45);
+
+  transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* =========================
+   ANIMATION
+========================= */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+
+    transform: translateY(0);
+  }
+}
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 1000px) {
+  .content {
+    width: min(100% - 50px, 900px);
+
+    padding-top: 55px;
+  }
+
+  .content h1 {
+    font-size: 65px;
+  }
+
+  .cards {
+    gap: 12px;
+  }
+
+  .cards > div {
+    padding: 22px;
+
+    min-height: 170px;
+  }
+
+  .cards strong {
+    font-size: 47px;
+  }
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 700px) {
+  .main {
+    width: 100%;
+  }
+
+  .content {
+    width: calc(100% - 36px);
+
+    padding: 40px 0 40px;
+  }
+
+  .content h1 {
+    margin-top: 17px;
+
+    font-size: clamp(48px, 14vw, 65px);
+
+    letter-spacing: -3px;
+  }
+
+  .subtitle {
+    font-size: 14px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+
+    margin-top: 38px;
+  }
+
+  .cards > div {
+    min-height: 145px;
+
+    padding: 22px;
+  }
+
+  .cards strong {
+    font-size: 45px;
+
+    margin-top: 15px;
+  }
+
+  .progress {
+    padding: 23px;
+  }
+
+  .main::before {
+    font-size: 240px;
+
+    right: -60px;
+    top: 130px;
+  }
+}
+
+/* =========================
+   SMALL MOBILE
+========================= */
+
+/* =========================
+   АДАПТИВКА
+========================= */
+
+/* Планшет */
+@media (max-width: 1000px) {
+  .content {
+    width: calc(100% - 50px);
+    padding: 55px 0 60px;
+  }
+
+  .content h1 {
+    font-size: 65px;
+  }
+
+  .cards {
+    gap: 12px;
+  }
+
+  .cards > div {
+    min-height: 165px;
+    padding: 22px;
+  }
+
+  .cards strong {
+    font-size: 48px;
+  }
+}
+
+/* Маленький планшет / большой телефон */
+@media (max-width: 750px) {
+  .layout {
+    display: block;
+  }
+
+  .main {
+    width: 100%;
+    min-height: auto;
+  }
+
+  .content {
+    width: calc(100% - 40px);
+    padding: 45px 0 50px;
+  }
+
+  .content h1 {
+    font-size: 58px;
+    letter-spacing: -3px;
+  }
+
+  .subtitle {
+    max-width: 500px;
+    font-size: 14px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 40px;
+  }
+
+  .cards > div {
+    min-height: 150px;
+  }
+
+  .cards > div:last-child {
+    grid-column: span 2;
+  }
+
+  .cards strong {
+    font-size: 45px;
+  }
+
+  .progress {
+    padding: 24px;
+  }
+}
+
+/* Телефон */
+@media (max-width: 550px) {
+  .content {
+    width: calc(100% - 30px);
+    padding: 35px 0 40px;
+  }
+
+  .content h1 {
+    font-size: 48px;
+    letter-spacing: -2.5px;
+    line-height: 0.95;
+  }
+
+  .label {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+  }
+
+  .subtitle {
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 32px;
+  }
+
+  .cards > div {
+    min-height: 135px;
+    padding: 20px;
+  }
+
+  .cards > div:last-child {
+    grid-column: auto;
+  }
+
+  .cards strong {
+    margin-top: 12px;
+    font-size: 43px;
+  }
+
+  .cards span {
+    font-size: 9px;
+  }
+
+  .cards p {
+    font-size: 11px;
+  }
+
+  .progress {
+    margin-top: 14px;
+    padding: 21px;
+    border-radius: 20px;
+  }
+
+  .progress > div:first-child {
+    margin-bottom: 15px;
+  }
+
+  .progress > div:first-child span {
+    font-size: 11px;
+  }
+
+  .progress > div:first-child strong {
+    font-size: 20px;
+  }
+
+  .bar {
+    height: 7px;
+  }
+
+  .main::before {
+    font-size: 220px;
+    right: -70px;
+    top: 100px;
+  }
+}
+
+/* Очень маленький телефон */
+@media (max-width: 380px) {
+  .content {
+    width: calc(100% - 24px);
+  }
+
+  .content h1 {
+    font-size: 42px;
+    letter-spacing: -2px;
+  }
+
+  .cards > div {
+    min-height: 125px;
+    padding: 18px;
+  }
+
+  .cards strong {
+    font-size: 38px;
+  }
+
+  .progress {
+    padding: 18px;
+  }
+}

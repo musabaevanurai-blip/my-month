@@ -1,4 +1,6 @@
-import Calendar from '../../components/Calendar/Calendar'
+import Calendar from "../../components/Calendar/Calendar";
+
+import styles from "./CalendarPage.module.css";
 
 function CalendarPage({
   currentMonth,
@@ -12,76 +14,220 @@ function CalendarPage({
   onToggleAction,
   selectedDate,
 }) {
-  const selected = selectedDate ? new Date(`${selectedDate}T12:00:00`) : null
-  const record = selectedDate ? getDayRecord(selectedDate) : null
-  const title = selected?.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' })
-  const weekday = selected?.toLocaleDateString('ru-RU', { weekday: 'long' })
+  const selected = selectedDate
+    ? new Date(
+        `${selectedDate}T12:00:00`
+      )
+    : null;
+
+  const record = selectedDate
+    ? getDayRecord(selectedDate)
+    : null;
+
+  const title = selected?.toLocaleDateString(
+    "ru-RU",
+    {
+      day: "numeric",
+      month: "long",
+    }
+  );
+
+  const weekday =
+    selected?.toLocaleDateString(
+      "ru-RU",
+      {
+        weekday: "long",
+      }
+    );
 
   return (
-    <>
-      <section className="page-intro">
+    <div className={styles.page}>
+      <section className={styles.intro}>
         <div>
-          <p className="eyebrow">План на каждый день</p>
+          <span className={styles.eyebrow}>
+            ПЛАН НА КАЖДЫЙ ДЕНЬ
+          </span>
+
           <h1>Мой календарь</h1>
         </div>
-        <p>Открывайте день, отмечайте выполненное и оставляйте короткие заметки для себя.</p>
+
+        <p>
+          Отмечай выполненное, следи
+          за привычками и оставляй
+          заметки для себя.
+        </p>
       </section>
 
-      <div className="calendar-layout">
+      <div className={styles.layout}>
         <Calendar
           currentMonth={currentMonth}
           getDayRecord={getDayRecord}
-          onNavigateMonth={onNavigateMonth}
+          onNavigateMonth={
+            onNavigateMonth
+          }
           onOpenDay={onOpenDay}
-          onSelectCurrentMonth={onSelectCurrentMonth}
+          onSelectCurrentMonth={
+            onSelectCurrentMonth
+          }
           selectedDate={selectedDate}
         />
-        <aside className={record ? 'day-panel' : 'day-panel day-panel-empty'} aria-live="polite">
-          {!record ? (
-            <div>
-              <div className="empty-symbol" aria-hidden="true">✦</div>
-              <h2>Выберите день</h2>
-              <p>Здесь появятся действия и заметка для выбранной даты.</p>
-            </div>
-          ) : (
-            <>
-              <header className="day-panel-header">
-                <div>
-                  <h2>{title}</h2>
-                  <p>{weekday}</p>
-                </div>
-                <button type="button" className="close-button" aria-label="Закрыть день" onClick={onCloseDay}>×</button>
-              </header>
 
-              <span className="panel-label">Действия на день</span>
-              <div className="actions-list">
-                {record.actions.map((action) => {
-                  const goal = goals.find((item) => item.id === action.goalId)
-                  return (
-                    <label className={action.completed ? 'action-item done' : 'action-item'} key={action.id}>
-                      <input type="checkbox" checked={action.completed} onChange={() => onToggleAction(selectedDate, action.id)} />
-                      <span>{action.label}</span>
-                      <i className="goal-badge" style={{ background: goal?.color }} aria-hidden="true" />
-                    </label>
-                  )
-                })}
+        <aside
+          className={
+            record
+              ? styles.dayPanel
+              : `${styles.dayPanel} ${styles.empty}`
+          }
+        >
+          {!record ? (
+            <>
+              <div className={styles.symbol}>
+                ✦
               </div>
 
-              <label className="panel-label" htmlFor="daily-note">Заметка</label>
+              <h2>
+                Выберите день
+              </h2>
+
+              <p>
+                Здесь появятся действия
+                и заметка выбранного дня.
+              </p>
+            </>
+          ) : (
+            <>
+              <header
+                className={
+                  styles.panelHeader
+                }
+              >
+                <div>
+                  <span
+                    className={
+                      styles.panelLabel
+                    }
+                  >
+                    ВЫБРАННЫЙ ДЕНЬ
+                  </span>
+
+                  <h2>{title}</h2>
+
+                  <p>{weekday}</p>
+                </div>
+
+                <button
+                  type="button"
+                  className={
+                    styles.close
+                  }
+                  onClick={
+                    onCloseDay
+                  }
+                >
+                  ×
+                </button>
+              </header>
+
+              <span
+                className={
+                  styles.sectionLabel
+                }
+              >
+                Действия
+              </span>
+
+              <div
+                className={
+                  styles.actions
+                }
+              >
+                {record.actions.map(
+                  (action) => {
+                    const goal =
+                      goals.find(
+                        (item) =>
+                          item.id ===
+                          action.goalId
+                      );
+
+                    return (
+                      <label
+                        className={
+                          action.completed
+                            ? `${styles.action} ${styles.actionDone}`
+                            : styles.action
+                        }
+                        key={action.id}
+                      >
+                        <input
+                          type="checkbox"
+                          checked={
+                            action.completed
+                          }
+                          onChange={() =>
+                            onToggleAction(
+                              selectedDate,
+                              action.id
+                            )
+                          }
+                        />
+
+                        <span>
+                          {action.label}
+                        </span>
+
+                        <i
+                          style={{
+                            background:
+                              goal?.color ||
+                              "#292521",
+                          }}
+                        />
+                      </label>
+                    );
+                  }
+                )}
+              </div>
+
+              <label
+                className={
+                  styles.sectionLabel
+                }
+                htmlFor="daily-note"
+              >
+                Заметка
+              </label>
+
               <textarea
                 id="daily-note"
-                className="note-area"
-                value={record.note}
+                className={
+                  styles.note
+                }
+                value={
+                  record.note || ""
+                }
                 placeholder="Что было важного сегодня?"
-                onChange={(event) => onSaveNote(selectedDate, event.target.value)}
+                onChange={(event) =>
+                  onSaveNote(
+                    selectedDate,
+                    event.target.value
+                  )
+                }
               />
-              <p className="note-status">Заметка сохраняется автоматически</p>
+
+              <p
+                className={
+                  styles.status
+                }
+              >
+                ✓ Сохраняется автоматически
+              </p>
             </>
           )}
         </aside>
       </div>
-    </>
-  )
+    </div>
+  );
 }
 
-export default CalendarPage
+export default CalendarPage;

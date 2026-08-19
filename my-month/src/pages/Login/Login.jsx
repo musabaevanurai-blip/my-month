@@ -1,6 +1,8 @@
-import { useState } from "react";
-import { useNavigate, Link } from "react-router-dom";
+ import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+
 import { useAuth } from "../../context/AuthContext";
+import styles from "./Login.module.css";
 
 function Login() {
   const { login } = useAuth();
@@ -11,73 +13,155 @@ function Login() {
 
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-
-    setError("");
+  const handleSubmit = async (event) => {
+    event.preventDefault();
 
     if (!email || !password) {
-      setError("Заполните все поля");
+      setError("Заполни все поля");
       return;
     }
 
     try {
+      setError("");
       setLoading(true);
 
       await login(email, password);
 
       navigate("/dashboard");
     } catch (error) {
-      if (
-        error.code === "auth/invalid-credential" ||
-        error.code === "auth/user-not-found" ||
-        error.code === "auth/wrong-password"
-      ) {
-        setError("Неверный email или пароль");
-      } else if (error.code === "auth/invalid-email") {
-        setError("Введите правильный email");
-      } else {
-        setError("Не удалось войти");
-      }
+      console.error(error);
+
+      setError("Неверный email или пароль");
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div>
-      <h1>Мой месяц</h1>
+    <main className={styles.page}>
 
-      <h2>Вход</h2>
+      <div className={styles.backgroundShapeOne} />
+      <div className={styles.backgroundShapeTwo} />
 
-      <form onSubmit={handleSubmit}>
-        <input
-          type="email"
-          placeholder="Email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-        />
+      <section className={styles.card}>
 
-        <input
-          type="password"
-          placeholder="Пароль"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-        />
+        <div className={styles.logo}>
+          <span>M</span>
+        </div>
 
-        {error && <p>{error}</p>}
+        <div className={styles.heading}>
+          <p className={styles.eyebrow}>
+            MY MONTH
+          </p>
 
-        <button type="submit" disabled={loading}>
-          {loading ? "Вход..." : "Войти"}
-        </button>
-      </form>
+          <h1>
+            С возвращением
+          </h1>
 
-      <p>
-        Нет аккаунта?{" "}
-        <Link to="/register">Зарегистрироваться</Link>
-      </p>
-    </div>
+          <p>
+            Войди в свой аккаунт и продолжи
+            работать над своим месяцем.
+          </p>
+        </div>
+
+        <form
+          className={styles.form}
+          onSubmit={handleSubmit}
+        >
+
+          {error && (
+            <div className={styles.error}>
+              {error}
+            </div>
+          )}
+
+          <div className={styles.field}>
+            <label htmlFor="email">
+              Email
+            </label>
+
+            <input
+              id="email"
+              type="email"
+              placeholder="you@example.com"
+              value={email}
+              onChange={(event) =>
+                setEmail(event.target.value)
+              }
+            />
+          </div>
+
+          <div className={styles.field}>
+            <div className={styles.labelRow}>
+              <label htmlFor="password">
+                Пароль
+              </label>
+            </div>
+
+            <div className={styles.passwordWrapper}>
+              <input
+                id="password"
+                type={
+                  showPassword
+                    ? "text"
+                    : "password"
+                }
+                placeholder="Введите пароль"
+                value={password}
+                onChange={(event) =>
+                  setPassword(event.target.value)
+                }
+              />
+
+              <button
+                type="button"
+                className={styles.showPassword}
+                onClick={() =>
+                  setShowPassword(
+                    (previous) => !previous
+                  )
+                }
+              >
+                {showPassword ? "Скрыть" : "Показать"}
+              </button>
+            </div>
+          </div>
+
+          <button
+            className={styles.submit}
+            type="submit"
+            disabled={loading}
+          >
+            {loading
+              ? "Входим..."
+              : "Войти"}
+          </button>
+
+        </form>
+
+        <div className={styles.divider}>
+          <span />
+          <p>или</p>
+          <span />
+        </div>
+
+        <p className={styles.bottomText}>
+          Ещё нет аккаунта?{" "}
+          <Link to="/register">
+            Создать аккаунт
+          </Link>
+        </p>
+
+      </section>
+
+      <div className={styles.quote}>
+        <span>✦</span>
+        Маленькие шаги создают большой месяц.
+      </div>
+
+    </main>
   );
 }
 
